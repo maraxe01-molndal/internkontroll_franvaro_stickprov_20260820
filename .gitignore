@@ -1,0 +1,22 @@
+# Data files
+*.xlsx
+*.xls
+*.csv
+*.db
+*.sqlite
+*.parquet
+*.rds
+*.rda
+
+# R output
+*.rds
+*.rda
+*.RData
+
+# IDE
+.Rproj.user/
+*.Rhistory
+
+# OS
+.DS_Store
+Thumbs.db
