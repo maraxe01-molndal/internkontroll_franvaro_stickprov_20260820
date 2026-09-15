@@ -31,7 +31,7 @@ franvaro <- franvaro_raw %>%
   group_by(enhet_namn) %>% 
   slice_sample(n = 2) %>% 
   left_join(namn, by = join_by(personnummer == PERSONNR)) %>% 
-  drop_na()
+  drop_na(enhet_namn)
 
 # Skriv till fil
 write_xlsx(franvaro, "slumpade_elever.xlsx")
