@@ -19,7 +19,7 @@ namn <- namn_raw %>%
   select(PERSONNR, NAMN)
 
 franvaro <- franvaro_raw %>% 
-  filter(period == "25/26") %>% 
+  filter(termin == "VT26") %>% 
   group_by(personnummer, enhet_namn) %>% 
   summarize(
     total_lektionstid = sum(lektion_langd, na.rm = TRUE),
@@ -27,10 +27,11 @@ franvaro <- franvaro_raw %>%
     andel_franvaro = if_else(total_lektionstid != 0, total_franvarotid / total_lektionstid, 0) * 100,
     .groups = "drop"
   ) %>% 
-  filter(between(andel_franvaro, 15, 50)) %>% 
+  filter(between(andel_franvaro, 30, 50)) %>% 
   group_by(enhet_namn) %>% 
   slice_sample(n = 2) %>% 
-  left_join(namn, by = join_by(personnummer == PERSONNR))
+  left_join(namn, by = join_by(personnummer == PERSONNR)) %>% 
+  drop_na()
 
 # Skriv till fil
 write_xlsx(franvaro, "slumpade_elever.xlsx")
